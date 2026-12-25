@@ -10,7 +10,6 @@ edit_uri: edit/main/docs/
 theme:
   name: material
   language: ru
-  custom_dir: overrides
   font:
     text: Inter
     code: JetBrains Mono
