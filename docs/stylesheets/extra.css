@@ -11,10 +11,10 @@
   --md-accent-bg-color: #ffffff;
 
   /* Фоны и текст */
-  --md-default-bg-color: #f3f5f8;
+  --md-default-bg-color: #4c596e;
   --md-default-fg-color: #1f242b;
   --md-default-fg-color--light: #5c6672;
-  --md-typeset-a-color: #2f6fed;
+  --md-typeset-a-color: #0d285e;
 }
 
 [data-md-color-scheme="slate"] {
@@ -22,7 +22,7 @@
   --md-primary-fg-color--light: #222831;
   --md-primary-fg-color--dark: #111418;
   --md-primary-bg-color: #e6edf3;
-  
+
   /* Color Headr */
   --md-accent-fg-color: #c7def8;
   --md-default-bg-color: #12151a;
