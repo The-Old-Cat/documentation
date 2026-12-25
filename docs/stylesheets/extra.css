@@ -396,7 +396,7 @@
 /* Светлая тема */
 :root,
 [data-md-color-scheme="default"] {
-  --lab-link-color: #1e2429;
+  --lab-link-color: #1b1d1f;
   --lab-link-hover: #58697e;
 }
 
