@@ -388,3 +388,61 @@
     border-radius: 8px;
   }
 }
+
+/* =========================================================
+   GLOBAL LINK HOVER — ARTKOV LAB
+   ========================================================= */
+
+/* Светлая тема */
+:root,
+[data-md-color-scheme="default"] {
+  --lab-link-color: #34495E;
+  --lab-link-hover: #111820;
+}
+
+/* Тёмная тема */
+[data-md-color-scheme="slate"] {
+  --lab-link-color: #DCE2E8;
+  --lab-link-hover: #8A9AAA;
+}
+
+/* Все обычные ссылки */
+.md-typeset a,
+.md-typeset a:visited,
+.md-typeset a:link,
+.md-footer a,
+.md-header a,
+.md-tabs a,
+.md-nav a,
+.md-search a,
+.md-content__button {
+  color: var(--lab-link-color) !important;
+  transition: color 0.18s ease-in-out !important;
+}
+
+/* Усиленное изменение оттенка при наведении */
+.md-typeset a:hover,
+.md-typeset a:focus-visible,
+.md-footer a:hover,
+.md-header a:hover,
+.md-tabs a:hover,
+.md-nav a:hover,
+.md-search a:hover,
+.md-content__button:hover {
+  color: var(--lab-link-hover) !important;
+}
+
+/* Активные элементы навигации */
+.md-nav__link--active,
+.md-tabs__link--active {
+  color: var(--lab-link-color) !important;
+}
+
+/* Убираем наследование старой синей подсветки */
+.md-typeset a:hover *,
+.md-footer a:hover *,
+.md-header a:hover *,
+.md-tabs a:hover *,
+.md-nav a:hover * {
+  color: inherit !important;
+}
