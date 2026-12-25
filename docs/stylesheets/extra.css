@@ -397,13 +397,13 @@
 :root,
 [data-md-color-scheme="default"] {
   --lab-link-color: #0d0d0e;
-  --lab-link-hover: #58697e;
+  --lab-link-hover: #6b7177;
 }
 
 /* Тёмная тема */
 [data-md-color-scheme="slate"] {
   --lab-link-color: #58697e;
-  --lab-link-hover: #6b7177;
+  --lab-link-hover: #E6EDF3;
 }
 
 /* Все обычные ссылки */
