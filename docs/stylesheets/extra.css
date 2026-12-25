@@ -1,62 +1,138 @@
-:root {
-  /* Основной цвет шапки/вкладок делаем светлым, как фон Stack */
-  --md-primary-fg-color: #f3f5f8;
-  --md-primary-fg-color--light: #ffffff;
-  --md-primary-fg-color--dark: #e6eaf0;
-  --md-primary-bg-color: #1f242b;
-  --md-primary-bg-color--light: #5c6672;
+/* =========================================================
+   ARTKOV LAB — MKDOCS MATERIAL
+   Unified visual system
+   Light: Graphite / Blue
+   Dark: Graphite / Light Blue
+   ========================================================= */
 
-  /* Акцент — как подсветка активного пункта в левом меню Stack */
-  --md-accent-fg-color: #2f6fed;
-  --md-accent-bg-color: #585555;
 
-  /* Фоны и текст */
-  --md-default-bg-color: #4c596e;
-  --md-default-fg-color: #1f242b;
-  --md-default-fg-color--light: #5c6672;
-  --md-typeset-a-color: #0d285e;
+/* =========================================================
+   1. LIGHT THEME
+   ========================================================= */
+
+:root,
+[data-md-color-scheme="default"] {
+
+  /* Primary */
+  --md-primary-fg-color: #F3F5F8;
+  --md-primary-fg-color--light: #FFFFFF;
+  --md-primary-fg-color--dark: #E6EAF0;
+  --md-primary-bg-color: #1F242B;
+  --md-primary-bg-color--light: #5C6672;
+
+  /* Accent */
+  --md-accent-fg-color: #2F6FED;
+  --md-accent-bg-color: #E8EFFD;
+
+  /* Background */
+  --md-default-bg-color: #F3F5F8;
+  --md-default-fg-color: #1F242B;
+  --md-default-fg-color--light: #5C6672;
+  --md-default-fg-color--lighter: #77838F;
+  --md-default-fg-color--lightest: #AEB7C2;
+
+  /* Content */
+  --md-typeset-color: #1F242B;
+  --md-typeset-a-color: #2F6FED;
+
+  /* Surfaces */
+  --lab-surface: #FFFFFF;
+  --lab-surface-secondary: #F8F9FB;
+  --lab-border: #E6EAF0;
+  --lab-muted: #5C6672;
+
+  /* Code */
+  --md-code-bg-color: #EDF0F4;
+  --md-code-fg-color: #1F242B;
+
+  /* Footer */
+  --lab-footer: #E9EDF2;
 }
+
+
+/* =========================================================
+   2. DARK THEME
+   ========================================================= */
 
 [data-md-color-scheme="slate"] {
-  --md-primary-fg-color: #181c22;
+
+  /* Primary */
+  --md-primary-fg-color: #181C22;
   --md-primary-fg-color--light: #222831;
   --md-primary-fg-color--dark: #111418;
-  --md-primary-bg-color: #9b3671;
+  --md-primary-bg-color: #E6EDF3;
+  --md-primary-bg-color--light: #9AA5B1;
 
-  /* Color Headr */
-  --md-accent-fg-color: #c7def8;
-  --md-default-bg-color: #12151a;
-  --md-default-fg-color: #e6edf3;
-  --md-typeset-a-color: #58a6ff;
+  /* Accent */
+  --md-accent-fg-color: #58A6FF;
+  --md-accent-bg-color: #25364A;
+
+  /* Background */
+  --md-default-bg-color: #12151A;
+  --md-default-fg-color: #E6EDF3;
+  --md-default-fg-color--light: #9AA5B1;
+  --md-default-fg-color--lighter: #77838B;
+  --md-default-fg-color--lightest: #414A55;
+
+  /* Content */
+  --md-typeset-color: #E6EDF3;
+  --md-typeset-a-color: #58A6FF;
+
+  /* Surfaces */
+  --lab-surface: #181C22;
+  --lab-surface-secondary: #202630;
+  --lab-border: #303640;
+  --lab-muted: #9AA5B1;
+
+  /* Code */
+  --md-code-bg-color: #202630;
+  --md-code-fg-color: #E6EDF3;
+
+  /* Footer */
+  --lab-footer: #111418;
 }
 
-/* Убираем тяжёлую синюю полосу и выравниваем шапку с Stack */
+
+/* =========================================================
+   3. HEADER AND TABS
+   ========================================================= */
+
 .md-header,
 .md-tabs {
   background-color: var(--md-primary-fg-color);
   color: var(--md-primary-bg-color);
-  border-bottom: 1px solid rgba(31, 36, 43, 0.08);
   box-shadow: none;
+  border-bottom: 1px solid var(--lab-border);
 }
 
-.md-header__button.md-logo,
+.md-header__button,
 .md-header__topic,
-.md-tabs__link,
-.md-nav__link--active {
+.md-tabs__link {
   color: var(--md-primary-bg-color);
 }
 
-.md-tabs__link--active,
-.md-nav__link--active {
+.md-tabs__link {
+  opacity: 0.75;
+  transition: opacity 0.2s ease, color 0.2s ease;
+}
+
+.md-tabs__link:hover,
+.md-tabs__link--active {
   color: var(--md-accent-fg-color);
+  opacity: 1;
+}
+
+.md-tabs__link--active {
   font-weight: 600;
 }
 
-.md-search__input {
-  background-color: #ffffff;
-  color: #1f242b;
-  border: 1px solid rgba(31, 36, 43, 0.12);
-  box-shadow: none;
+
+/* =========================================================
+   4. PAGE BACKGROUND AND CONTENT
+   ========================================================= */
+
+.md-main {
+  background-color: var(--md-default-bg-color);
 }
 
 .md-main__inner {
@@ -64,32 +140,217 @@
 }
 
 .md-content__inner {
-  background-color: #ffffff;
+  background-color: var(--lab-surface);
+  color: var(--md-default-fg-color);
+  border: 1px solid var(--lab-border);
   border-radius: 10px;
   padding: 1.5rem 2rem;
-  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.035);
 }
 
-[data-md-color-scheme="slate"] .md-content__inner,
-[data-md-color-scheme="slate"] .md-search__input {
-  background-color: #181c22;
-  color: #e6edf3;
-  border-color: rgba(230, 237, 243, 0.1);
+[data-md-color-scheme="slate"] .md-content__inner {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12);
 }
 
-/* Футер в светлой теме — без чёрного блока */
+
+/* =========================================================
+   5. NAVIGATION
+   ========================================================= */
+
+.md-nav__link {
+  transition: color 0.15s ease;
+}
+
+.md-nav__link:hover,
+.md-nav__link--active {
+  color: var(--md-accent-fg-color);
+}
+
+.md-nav__link--active {
+  font-weight: 600;
+}
+
+.md-nav__title {
+  color: var(--md-default-fg-color);
+}
+
+
+/* =========================================================
+   6. SEARCH
+   ========================================================= */
+
+.md-search__input {
+  background-color: var(--lab-surface-secondary);
+  color: var(--md-default-fg-color);
+  border: 1px solid var(--lab-border);
+  border-radius: 6px;
+  box-shadow: none;
+}
+
+.md-search__input::placeholder {
+  color: var(--lab-muted);
+}
+
+.md-search__input:hover {
+  background-color: var(--lab-surface);
+}
+
+.md-search__output {
+  background-color: var(--lab-surface);
+}
+
+.md-search-result__article {
+  border-bottom: 1px solid var(--lab-border);
+}
+
+
+/* =========================================================
+   7. TYPOGRAPHY AND LINKS
+   ========================================================= */
+
+.md-typeset {
+  color: var(--md-typeset-color);
+}
+
+.md-typeset a {
+  color: var(--md-typeset-a-color);
+}
+
+.md-typeset a:hover {
+  color: var(--md-accent-fg-color);
+}
+
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4 {
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset hr {
+  border-bottom-color: var(--lab-border);
+}
+
+
+/* =========================================================
+   8. CODE BLOCKS
+   ========================================================= */
+
+.md-typeset pre {
+  border: 1px solid var(--lab-border);
+  border-radius: 8px;
+}
+
+.md-typeset pre>code {
+  background-color: var(--md-code-bg-color);
+  color: var(--md-code-fg-color);
+}
+
+.md-typeset code {
+  border-radius: 4px;
+}
+
+.md-typeset .highlight {
+  background-color: var(--md-code-bg-color);
+}
+
+
+/* =========================================================
+   9. TABLES
+   ========================================================= */
+
+.md-typeset table:not([class]) {
+  background-color: var(--lab-surface);
+  border: 1px solid var(--lab-border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: var(--lab-surface-secondary);
+  color: var(--md-default-fg-color);
+}
+
+.md-typeset table:not([class]) td {
+  border-top: 1px solid var(--lab-border);
+}
+
+
+/* =========================================================
+   10. ADMONITIONS
+   ========================================================= */
+
+.md-typeset .admonition,
+.md-typeset details {
+  border-radius: 8px;
+  border-color: var(--md-accent-fg-color);
+  box-shadow: none;
+}
+
+.md-typeset .admonition-title,
+.md-typeset summary {
+  background-color: var(--lab-surface-secondary);
+}
+
+
+/* =========================================================
+   11. FOOTER
+   ========================================================= */
+
+.md-footer {
+  background-color: var(--lab-surface);
+  color: var(--md-default-fg-color);
+  border-top: 1px solid var(--lab-border);
+}
+
 .md-footer-meta {
-  background-color: #e9edf2;
-  color: #5c6672;
-  border-top: 1px solid rgba(31, 36, 43, 0.08);
+  background-color: var(--lab-footer);
+  color: var(--lab-muted);
+  border-top: 1px solid var(--lab-border);
 }
 
 .md-footer-meta a,
 .md-copyright {
-  color: #5c6672;
+  color: var(--lab-muted);
 }
 
-[data-md-color-scheme="slate"] .md-footer-meta {
-  background-color: #111418;
-  color: #9aa5b1;
+.md-footer-meta a:hover {
+  color: var(--md-accent-fg-color);
+}
+
+
+/* =========================================================
+   12. GENERAL INTERFACE
+   ========================================================= */
+
+.md-button {
+  border-radius: 6px;
+}
+
+.md-typeset img {
+  border-radius: 6px;
+}
+
+.md-top {
+  background-color: var(--lab-surface);
+  color: var(--md-default-fg-color);
+  border: 1px solid var(--lab-border);
+}
+
+
+/* =========================================================
+   13. RESPONSIVE
+   ========================================================= */
+
+@media screen and (max-width: 76.1875em) {
+  .md-content__inner {
+    padding: 1.25rem;
+  }
+}
+
+@media screen and (max-width: 44.9375em) {
+  .md-content__inner {
+    padding: 1rem;
+    border-radius: 8px;
+  }
 }
