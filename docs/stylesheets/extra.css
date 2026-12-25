@@ -1,37 +1,93 @@
 :root {
-  --md-primary-fg-color: #2f5d8a;
-  --md-primary-fg-color--light: #4678a8;
-  --md-primary-fg-color--dark: #1f3f5e;
-  --md-accent-fg-color: #2b7a78;
-  --md-default-bg-color: #f6f7f9;
-  --md-default-fg-color: #1f2428;
+  /* Основной цвет шапки/вкладок делаем светлым, как фон Stack */
+  --md-primary-fg-color: #f3f5f8;
+  --md-primary-fg-color--light: #ffffff;
+  --md-primary-fg-color--dark: #e6eaf0;
+  --md-primary-bg-color: #1f242b;
+  --md-primary-bg-color--light: #5c6672;
+
+  /* Акцент — как подсветка активного пункта в левом меню Stack */
+  --md-accent-fg-color: #2f6fed;
+  --md-accent-bg-color: #ffffff;
+
+  /* Фоны и текст */
+  --md-default-bg-color: #f3f5f8;
+  --md-default-fg-color: #1f242b;
+  --md-default-fg-color--light: #5c6672;
+  --md-typeset-a-color: #2f6fed;
 }
 
 [data-md-color-scheme="slate"] {
-  --md-primary-fg-color: #23303d;
-  --md-primary-fg-color--light: #334659;
-  --md-primary-fg-color--dark: #161f28;
-  --md-accent-fg-color: #56b6c2;
-  --md-default-bg-color: #121519;
-  --md-default-fg-color: #e2e8f0;
+  --md-primary-fg-color: #181c22;
+  --md-primary-fg-color--light: #222831;
+  --md-primary-fg-color--dark: #111418;
+  --md-primary-bg-color: #e6edf3;
+  --md-accent-fg-color: #58a6ff;
+  --md-default-bg-color: #12151a;
+  --md-default-fg-color: #e6edf3;
+  --md-typeset-a-color: #58a6ff;
 }
 
-.md-typeset {
-  font-size: 0.92rem;
-  line-height: 1.65;
+/* Убираем тяжёлую синюю полосу и выравниваем шапку с Stack */
+.md-header,
+.md-tabs {
+  background-color: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+  border-bottom: 1px solid rgba(31, 36, 43, 0.08);
+  box-shadow: none;
 }
 
-.md-typeset h1 {
-  letter-spacing: -0.02em;
-  font-weight: 700;
+.md-header__button.md-logo,
+.md-header__topic,
+.md-tabs__link,
+.md-nav__link--active {
+  color: var(--md-primary-bg-color);
 }
 
-.md-typeset table:not([class]) {
-  font-size: 0.85rem;
-  border-radius: 6px;
-  overflow: hidden;
+.md-tabs__link--active,
+.md-nav__link--active {
+  color: var(--md-accent-fg-color);
+  font-weight: 600;
 }
 
-.md-header {
-  box-shadow: 0 1px 0 rgba(127, 127, 127, 0.16);
+.md-search__input {
+  background-color: #ffffff;
+  color: #1f242b;
+  border: 1px solid rgba(31, 36, 43, 0.12);
+  box-shadow: none;
+}
+
+.md-main__inner {
+  margin-top: 1rem;
+}
+
+.md-content__inner {
+  background-color: #ffffff;
+  border-radius: 10px;
+  padding: 1.5rem 2rem;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+}
+
+[data-md-color-scheme="slate"] .md-content__inner,
+[data-md-color-scheme="slate"] .md-search__input {
+  background-color: #181c22;
+  color: #e6edf3;
+  border-color: rgba(230, 237, 243, 0.1);
+}
+
+/* Футер в светлой теме — без чёрного блока */
+.md-footer-meta {
+  background-color: #e9edf2;
+  color: #5c6672;
+  border-top: 1px solid rgba(31, 36, 43, 0.08);
+}
+
+.md-footer-meta a,
+.md-copyright {
+  color: #5c6672;
+}
+
+[data-md-color-scheme="slate"] .md-footer-meta {
+  background-color: #111418;
+  color: #9aa5b1;
 }
