@@ -1,29 +1,60 @@
-site_name: Документация
+site_name: Цифровой сад и мастерская — Документация
+site_description: Инфраструктура, заметки и эксперименты
 site_url: https://lab.artkov-info.ru/documentation/
+copyright: "© 2008 - 2026 Цифровой сад и мастерская · Основной сайт: Hugo (Stack)"
+
+repo_name: The-Old-Cat/documentation
+repo_url: https://github.com/The-Old-Cat/documentation
+edit_uri: edit/main/docs/
 
 theme:
   name: material
   language: ru
+  custom_dir: overrides
+  font:
+    text: Inter
+    code: JetBrains Mono
   features:
     - navigation.instant
+    - navigation.instant.prefetch
+    - navigation.sections
+    - navigation.expand
     - navigation.tabs
+    - navigation.tabs.sticky
     - navigation.top
+    - search.suggest
     - search.highlight
     - search.share
     - content.code.copy
     - content.action.edit
+    - toc.follow
   palette:
-    - scheme: default
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-7
-        name: Переключить на тёмную тему
-    - scheme: slate
+        name: Тёмная тема
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: custom
+      accent: custom
       toggle:
         icon: material/brightness-4
-        name: Переключить на светлую тему
+        name: Светлая тема
 
-repo_url: https://github.com/The-Old-Cat/documentation
-edit_uri: edit/main/docs/
+extra:
+  social:
+    - icon: fontawesome/solid/house
+      link: https://lab.artkov-info.ru/
+      name: Главная
+    - icon: fontawesome/brands/github
+      link: https://github.com/The-Old-Cat/documentation
+      name: Репозиторий
+
+extra_css:
+  - stylesheets/extra.css
 
 plugins:
   - search:
@@ -33,12 +64,30 @@ plugins:
 
 markdown_extensions:
   - admonition
+  - attr_list
+  - md_in_html
   - pymdownx.details
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.highlight:
       anchor_linenums: true
+  - pymdownx.tabbed:
+      alternate_style: true
   - toc:
       permalink: true
 
 nav:
   - Главная: index.md
+  - Разделы:
+      - Инфраструктура: infrastructure.md
+      - DevOps: devops.md
+      - Виртуализация: virtualization.md
+      - ОС: os.md
+  - Ссылки:
+      - Основной сайт: https://lab.artkov-info.ru/
+      - Посты: https://lab.artkov-info.ru/
+      - Архивы: https://lab.artkov-info.ru/archives/
+      - Обо мне: https://lab.artkov-info.ru/about/

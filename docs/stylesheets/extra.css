@@ -1,0 +1,37 @@
+:root {
+  --md-primary-fg-color: #2f5d8a;
+  --md-primary-fg-color--light: #4678a8;
+  --md-primary-fg-color--dark: #1f3f5e;
+  --md-accent-fg-color: #2b7a78;
+  --md-default-bg-color: #f6f7f9;
+  --md-default-fg-color: #1f2428;
+}
+
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color: #23303d;
+  --md-primary-fg-color--light: #334659;
+  --md-primary-fg-color--dark: #161f28;
+  --md-accent-fg-color: #56b6c2;
+  --md-default-bg-color: #121519;
+  --md-default-fg-color: #e2e8f0;
+}
+
+.md-typeset {
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.md-typeset h1 {
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.md-typeset table:not([class]) {
+  font-size: 0.85rem;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.md-header {
+  box-shadow: 0 1px 0 rgba(127, 127, 127, 0.16);
+}
