@@ -396,13 +396,13 @@
 /* Светлая тема */
 :root,
 [data-md-color-scheme="default"] {
-  --lab-link-color: #0d0d0e;
+  --lab-link-color: #282c31;
   --lab-link-hover: #6b7177;
 }
 
 /* Тёмная тема */
 [data-md-color-scheme="slate"] {
-  --lab-link-color: #969ea8;
+  --lab-link-color: #b2b6bb;
   --lab-link-hover: #E6EDF3;
 }
 
