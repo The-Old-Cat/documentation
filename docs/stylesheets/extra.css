@@ -1,8 +1,9 @@
 /* =========================================================
    ARTKOV LAB — MKDOCS MATERIAL
    Unified visual system
-   Light: Graphite / Blue
-   Dark: Graphite / Light Blue
+   Inspired by Hugo Stack
+   Light: Graphite / Neutral
+   Dark: Graphite / Silver
    ========================================================= */
 
 
@@ -20,9 +21,9 @@
   --md-primary-bg-color: #1F242B;
   --md-primary-bg-color--light: #5C6672;
 
-  /* Accent */
-  --md-accent-fg-color: #2F6FED;
-  --md-accent-bg-color: #E8EFFD;
+  /* Accent — Hugo Stack inspired */
+  --md-accent-fg-color: #34495E;
+  --md-accent-bg-color: #E9EDF2;
 
   /* Background */
   --md-default-bg-color: #F3F5F8;
@@ -33,13 +34,17 @@
 
   /* Content */
   --md-typeset-color: #1F242B;
-  --md-typeset-a-color: #2F6FED;
+  --md-typeset-a-color: #34495E;
 
   /* Surfaces */
   --lab-surface: #FFFFFF;
   --lab-surface-secondary: #F8F9FB;
   --lab-border: #E6EAF0;
   --lab-muted: #5C6672;
+
+  /* Links */
+  --lab-link-color: #34495E;
+  --lab-link-hover: #2C3E50;
 
   /* Code */
   --md-code-bg-color: #EDF0F4;
@@ -64,8 +69,8 @@
   --md-primary-bg-color--light: #9AA5B1;
 
   /* Accent */
-  --md-accent-fg-color: #58A6FF;
-  --md-accent-bg-color: #25364A;
+  --md-accent-fg-color: #ECF0F1;
+  --md-accent-bg-color: #303943;
 
   /* Background */
   --md-default-bg-color: #12151A;
@@ -76,13 +81,17 @@
 
   /* Content */
   --md-typeset-color: #E6EDF3;
-  --md-typeset-a-color: #58A6FF;
+  --md-typeset-a-color: #ECF0F1;
 
   /* Surfaces */
   --lab-surface: #181C22;
   --lab-surface-secondary: #202630;
   --lab-border: #303640;
   --lab-muted: #9AA5B1;
+
+  /* Links */
+  --lab-link-color: #ECF0F1;
+  --lab-link-hover: #BDC3C7;
 
   /* Code */
   --md-code-bg-color: #202630;
@@ -113,16 +122,17 @@
 
 .md-tabs__link {
   opacity: 0.75;
-  transition: opacity 0.2s ease, color 0.2s ease;
+  transition: color 0.2s ease, opacity 0.2s ease;
 }
 
-.md-tabs__link:hover,
-.md-tabs__link--active {
-  color: var(--md-accent-fg-color);
+.md-tabs__link:hover {
+  color: var(--lab-link-hover);
   opacity: 1;
 }
 
 .md-tabs__link--active {
+  color: var(--lab-link-color);
+  opacity: 1;
   font-weight: 600;
 }
 
@@ -158,15 +168,15 @@
    ========================================================= */
 
 .md-nav__link {
-  transition: color 0.15s ease;
+  transition: color 0.2s ease;
 }
 
-.md-nav__link:hover,
-.md-nav__link--active {
-  color: var(--md-accent-fg-color);
+.md-nav__link:hover {
+  color: var(--lab-link-hover);
 }
 
 .md-nav__link--active {
+  color: var(--lab-link-color);
   font-weight: 600;
 }
 
@@ -176,7 +186,37 @@
 
 
 /* =========================================================
-   6. SEARCH
+   6. LINKS — HUGO STACK STYLE
+   ========================================================= */
+
+.md-typeset a {
+  color: var(--lab-link-color);
+  transition: color 0.2s ease;
+}
+
+.md-typeset a:hover {
+  color: var(--lab-link-hover);
+}
+
+/* Icons inside links */
+.md-typeset a .twemoji,
+.md-typeset a svg {
+  color: inherit;
+}
+
+/* Content action icons */
+.md-content__button {
+  color: var(--lab-muted);
+  transition: color 0.2s ease;
+}
+
+.md-content__button:hover {
+  color: var(--lab-link-hover);
+}
+
+
+/* =========================================================
+   7. SEARCH
    ========================================================= */
 
 .md-search__input {
@@ -205,25 +245,19 @@
 
 
 /* =========================================================
-   7. TYPOGRAPHY AND LINKS
+   8. TYPOGRAPHY
    ========================================================= */
 
 .md-typeset {
   color: var(--md-typeset-color);
 }
 
-.md-typeset a {
-  color: var(--md-typeset-a-color);
-}
-
-.md-typeset a:hover {
-  color: var(--md-accent-fg-color);
-}
-
 .md-typeset h1,
 .md-typeset h2,
 .md-typeset h3,
-.md-typeset h4 {
+.md-typeset h4,
+.md-typeset h5,
+.md-typeset h6 {
   color: var(--md-default-fg-color);
 }
 
@@ -233,7 +267,7 @@
 
 
 /* =========================================================
-   8. CODE BLOCKS
+   9. CODE BLOCKS
    ========================================================= */
 
 .md-typeset pre {
@@ -256,7 +290,7 @@
 
 
 /* =========================================================
-   9. TABLES
+   10. TABLES
    ========================================================= */
 
 .md-typeset table:not([class]) {
@@ -277,13 +311,13 @@
 
 
 /* =========================================================
-   10. ADMONITIONS
+   11. ADMONITIONS
    ========================================================= */
 
 .md-typeset .admonition,
 .md-typeset details {
   border-radius: 8px;
-  border-color: var(--md-accent-fg-color);
+  border-color: var(--lab-link-color);
   box-shadow: none;
 }
 
@@ -294,7 +328,7 @@
 
 
 /* =========================================================
-   11. FOOTER
+   12. FOOTER
    ========================================================= */
 
 .md-footer {
@@ -315,12 +349,12 @@
 }
 
 .md-footer-meta a:hover {
-  color: var(--md-accent-fg-color);
+  color: var(--lab-link-hover);
 }
 
 
 /* =========================================================
-   12. GENERAL INTERFACE
+   13. BUTTONS AND GENERAL INTERFACE
    ========================================================= */
 
 .md-button {
@@ -339,7 +373,7 @@
 
 
 /* =========================================================
-   13. RESPONSIVE
+   14. RESPONSIVE
    ========================================================= */
 
 @media screen and (max-width: 76.1875em) {
